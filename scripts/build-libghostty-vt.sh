@@ -14,7 +14,7 @@ case "${1:-}" in
   *) echo "unsupported target: ${1:-<missing>}" >&2; exit 2 ;;
 esac
 out=${2:-"$root/target/libghostty-vt/$1"}
-cache=$(mktemp -d)
+cache=$(CDPATH= cd -- "$(mktemp -d)" && pwd -P)
 trap 'rm -rf "$cache"' EXIT
 base="https://release.files.ghostty.org/libghostty-vt/$version"
 curl --fail --location "$base/libghostty-vt-$version.tar.gz" -o "$cache/src.tar.gz"
