@@ -622,8 +622,7 @@ mod tests {
                     scroll.bounds(),
                 )
             });
-            item.left() + offset.x >= viewport.left()
-                && item.right() + offset.x <= viewport.right()
+            item.left() + offset.x >= viewport.left() && item.right() + offset.x <= viewport.right()
         };
         let mut last_tab_visible = false;
         for _ in 0..48 {
