@@ -92,9 +92,9 @@ jobs:
 
       - name: Smoke-test unsigned package creation
         run: |
-          rm -rf target/package
-          mkdir -p target/package
-          cp target/${{ matrix.target }}/release/oxide-ssh* target/package/
+          rm -rf target/package target/package-input
+          mkdir -p target/package target/package-input
+          cp target/${{ matrix.target }}/release/oxide-ssh* target/package-input/
           cargo packager --release --target ${{ matrix.target }} --formats ${{ matrix.formats }}
         shell: bash
       - name: Install iOS target

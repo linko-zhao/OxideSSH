@@ -17,6 +17,7 @@ env:
   CARGO_TERM_COLOR: always
   RUST_TOOLCHAIN: 1.97.1
   CARGO_PACKAGER_VERSION: 0.11.8
+  WIX_TOOLSET_VERSION: 3.14.1
 
 jobs:
   gate:
@@ -95,17 +96,29 @@ jobs:
       - name: Check out source
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
 
+      - name: Install WiX Toolset
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install wixtoolset --version ${{ env.WIX_TOOLSET_VERSION }} --yes --no-progress
+          $programFilesX86 = [System.Environment]::GetFolderPath([System.Environment+SpecialFolder]::ProgramFilesX86)
+          $wixBin = Join-Path $programFilesX86 'WiX Toolset v3.14\bin'
+          if (-not (Test-Path (Join-Path $wixBin 'light.exe')) -or -not (Test-Path (Join-Path $wixBin 'candle.exe'))) {
+            throw "WiX Toolset executables not found in $wixBin"
+          }
+          Add-Content -Path $env:GITHUB_PATH -Value $wixBin
+
       - name: Download CI binary
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: oxide-ssh-${{ matrix.target }}
           run-id: ${{ needs.gate.outputs.ci_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: target/package
+          path: target/package-input
 
       - name: Mark binary executable
         if: runner.os == 'macOS'
-        run: chmod +x target/package/oxide-ssh
+        run: chmod +x target/package-input/oxide-ssh
 
       - name: Install Rust toolchain
         run: rustup toolchain install ${{ env.RUST_TOOLCHAIN }} --profile minimal --target ${{ matrix.target }}

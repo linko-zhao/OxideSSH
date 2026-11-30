@@ -89,4 +89,4 @@ check-ios:
 # ---------------------------------------------------------------------------
 clean:
 	$(CARGO) clean -p oxide-ssh-desktop
-	rm -rf target/package
+	rm -rf target/package target/package-input

@@ -17,7 +17,7 @@ icons = [
 binaries = [{ path = "oxide-ssh", main = true }]
 resources = [{ src = "themes", target = "themes" }]
 out_dir = "target/package"
-binaries_dir = "target/package"
+binaries_dir = "target/package-input"
 [macos]
 minimum_system_version = "14.0"
 
