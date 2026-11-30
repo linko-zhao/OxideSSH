@@ -20,8 +20,8 @@ try {
     cargo build -p oxide-ssh-desktop --release --target $Target --locked
     if ($LASTEXITCODE -ne 0) { throw "cargo build failed" }
 
-    # Packager.toml resolves binaries from target/package-input.
-    $PackageDir = Join-Path $RepoRoot "target/package-input"
+    # Packager.toml resolves binaries from package-input.
+    $PackageDir = Join-Path $RepoRoot "package-input"
     New-Item -ItemType Directory -Force -Path $PackageDir | Out-Null
     Copy-Item (Join-Path $RepoRoot "target/$Target/release/oxide-ssh.exe") $PackageDir -Force
 

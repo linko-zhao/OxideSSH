@@ -17,7 +17,7 @@ env:
   CARGO_TERM_COLOR: always
   RUST_TOOLCHAIN: 1.97.1
   CARGO_PACKAGER_VERSION: 0.11.8
-  WIX_TOOLSET_VERSION: 3.14.1
+  WIX_TOOLSET_VERSION: 3.14.1.20250415
 
 jobs:
   gate:
@@ -114,11 +114,11 @@ jobs:
           name: oxide-ssh-${{ matrix.target }}
           run-id: ${{ needs.gate.outputs.ci_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: target/package-input
+          path: package-input
 
       - name: Mark binary executable
         if: runner.os == 'macOS'
-        run: chmod +x target/package-input/oxide-ssh
+        run: chmod +x package-input/oxide-ssh
 
       - name: Install Rust toolchain
         run: rustup toolchain install ${{ env.RUST_TOOLCHAIN }} --profile minimal --target ${{ matrix.target }}

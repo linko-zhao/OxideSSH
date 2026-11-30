@@ -9,9 +9,9 @@ unset APPLE_SIGNING_IDENTITY APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_
 
 target=aarch64-apple-darwin
 cargo build -p oxide-ssh-desktop --release --target "$target" --locked
-# Packager.toml resolves binaries from target/package-input.
-mkdir -p target/package-input
-cp "target/$target/release/oxide-ssh" target/package-input/
+# Packager.toml resolves binaries from package-input.
+mkdir -p package-input
+cp "target/$target/release/oxide-ssh" package-input/
 cargo packager --release --target "$target" --formats app
 rm -rf target/package/OxideSSH.app/Contents/Resources/themes
 mkdir -p target/package/OxideSSH.app/Contents/MacOS/themes
