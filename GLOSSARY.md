@@ -2,6 +2,20 @@
 
 SSH 客户端，用于管理 SSH 连接：主机（连接配置）、标签、密钥与端口转发。
 
+## Release
+
+**可执行产物 (Executable artifact)**:
+CI 为某一提交构建并提供的 OxideSSH 启动二进制，是安装包唯一的应用二进制来源；不包含安装包、调试符号或构建中间文件。
+_Avoid_: 安装包、发布包
+
+**安装包 (Installer package)**:
+打包工作流使用同一提交的可执行产物生成的平台分发包；当前为 Windows MSI 与 macOS APP/DMG。
+_Avoid_: 可执行产物、CI 构建产物
+
+**产物交接 (Artifact handoff)**:
+打包工作流取得同一提交已成功 CI 的可执行产物并用于安装包构建的边界；该过程不重新编译应用。
+_Avoid_: 打包编译、安装包构建
+
 ## UI
 
 **标题栏 (Title bar)**:

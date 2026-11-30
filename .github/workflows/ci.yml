@@ -17,7 +17,6 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   RUST_TOOLCHAIN: 1.97.1
-  CARGO_PACKAGER_VERSION: 0.11.8
   ZIG_TOOLCHAIN: 0.17.1
 
 jobs:
@@ -30,11 +29,11 @@ jobs:
           - name: Windows x86_64
             os: windows-latest
             target: x86_64-pc-windows-msvc
-            formats: wix
+            binary: oxide-ssh.exe
           - name: macOS Apple Silicon
             os: macos-latest
             target: aarch64-apple-darwin
-            formats: app,dmg
+            binary: oxide-ssh
     runs-on: ${{ matrix.os }}
     env:
       LIBGHOSTTY_VT_LIB_DIR: ${{ github.workspace }}/target/libghostty-vt/${{ matrix.target }}/stage/usr/lib
@@ -87,16 +86,6 @@ jobs:
       - name: Build desktop release
         run: cargo build -p oxide-ssh-desktop --release --target ${{ matrix.target }} --locked
 
-      - name: Install cargo-packager
-        run: cargo install cargo-packager --version ${{ env.CARGO_PACKAGER_VERSION }} --locked
-
-      - name: Smoke-test unsigned package creation
-        run: |
-          rm -rf target/package package-input
-          mkdir -p target/package package-input
-          cp target/${{ matrix.target }}/release/oxide-ssh* package-input/
-          cargo packager --release --target ${{ matrix.target }} --formats ${{ matrix.formats }}
-        shell: bash
       - name: Install iOS target
         if: runner.os == 'macOS'
         run: rustup target add aarch64-apple-ios --toolchain ${{ env.RUST_TOOLCHAIN }}
@@ -109,7 +98,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: oxide-ssh-${{ matrix.target }}
-          path: target/${{ matrix.target }}/release/oxide-ssh*
+          path: target/${{ matrix.target }}/release/${{ matrix.binary }}
           if-no-files-found: error
           retention-days: 90
 
