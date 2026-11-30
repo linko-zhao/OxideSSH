@@ -1,6 +1,6 @@
 name = "oxide-ssh"
 product_name = "OxideSSH"
-version = "0.1.2"
+version = "0.1.3"
 identifier = "io.github.linko-zhao.OxideSSH"
 description = "A desktop SSH terminal for personal developers"
 homepage = "https://github.com/linko-zhao/OxideSSH"
