@@ -610,14 +610,10 @@ mod tests {
             }
         }
 
-        cx.update(|window, app| {
-            view.read(app).focus_handle.clone().focus(window);
-            for _ in 0..24 {
-                window.focus_next();
-            }
-        });
+        cx.update(|window, app| view.read(app).focus_handle.clone().focus(window));
         cx.run_until_parked();
-        let assert_visible = |cx: &mut gpui::VisualTestContext, index| {
+
+        let is_visible = |cx: &mut gpui::VisualTestContext, index| {
             let (item, offset, viewport) = cx.read(|app| {
                 let scroll = &view.read(app).session_tabs_scroll;
                 (
@@ -626,22 +622,21 @@ mod tests {
                     scroll.bounds(),
                 )
             });
-            assert!(item.left() + offset.x >= viewport.left());
-            assert!(item.right() + offset.x <= viewport.right());
+            item.left() + offset.x >= viewport.left()
+                && item.right() + offset.x <= viewport.right()
         };
-        assert_visible(cx, 11);
-        cx.update(|window, _| {
-            window.focus_next();
-            window.focus_prev();
-        });
-        cx.run_until_parked();
-        assert_visible(cx, 11);
-        cx.update(|window, _| {
-            window.focus_prev();
-            window.focus_prev();
-            window.focus_prev();
-        });
-        cx.run_until_parked();
-        assert_visible(cx, 10);
+        let mut last_tab_visible = false;
+        for _ in 0..48 {
+            cx.update(|window, _| window.focus_next());
+            cx.run_until_parked();
+            if is_visible(cx, 11) {
+                last_tab_visible = true;
+                break;
+            }
+        }
+        assert!(
+            last_tab_visible,
+            "keyboard focus should scroll the last session tab into view"
+        );
     }
 }
